@@ -2321,7 +2321,7 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
     /* 일러스트 2: 강의 준비 카드 (강의 문의 하단) */
     .contact-warm {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
       gap: clamp(1rem, 2.4vw, 2.2rem);
       margin-top: clamp(.75rem, 1.3vw, 1rem);
@@ -2345,6 +2345,7 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
     }
     .contact-warm-copy p:not(.eyebrow) { color: #4c5d5f; font-size: .97rem; line-height: 1.8; }
     .contact-warm-art {
+      order: -1;
       margin: 0;
       width: clamp(168px, 15.5vw, 216px);
       aspect-ratio: 3 / 4;
@@ -2353,7 +2354,7 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
       border: 1px solid rgba(15, 60, 70, .12);
       background: #FBF5EC;
       box-shadow: 0 22px 44px -24px rgba(11, 40, 48, .34), 0 2px 6px rgba(11, 40, 48, .05);
-      justify-self: end;
+      justify-self: start;
       transition: transform .35s var(--ease), box-shadow .35s ease;
     }
     .contact-warm-art:hover {
