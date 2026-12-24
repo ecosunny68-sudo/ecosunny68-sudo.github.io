@@ -767,14 +767,14 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
       height: var(--thick, 3px);
       margin-top: calc(var(--thick, 3px) / -2);
       border-radius: 999px;
-      background: linear-gradient(270deg,
+      background: linear-gradient(90deg,
         rgba(15, 92, 102, 0) 0%,
         rgba(20, 184, 166, .38) 26%,
         rgba(153, 246, 228, .82) 62%,
         rgba(255, 255, 255, .97) 94%,
         #ffffff 100%);
       filter: drop-shadow(0 0 4px rgba(255, 255, 255, .7)) drop-shadow(0 0 10px rgba(20, 184, 166, .45));
-      transform-origin: 0 50%;
+      transform-origin: 100% 50%;
       opacity: 0;
       animation:
         sfMeteorFall var(--dur, 16s) linear 0s infinite,
@@ -782,7 +782,7 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
       will-change: transform, opacity, visibility;
     }
     .sf-meteor--violet {
-      background: linear-gradient(270deg,
+      background: linear-gradient(90deg,
         rgba(139, 92, 246, 0) 0%,
         rgba(139, 92, 246, .4) 26%,
         rgba(196, 181, 253, .84) 62%,
@@ -792,11 +792,11 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
     }
     .sf-meteor-core {
       position: absolute;
-      left: 0;
+      right: 0;
       top: 50%;
       width: var(--core, 16px);
       height: var(--core, 16px);
-      transform: translate(-50%, -50%);
+      transform: translate(50%, -50%);
       color: #ffffff;
       overflow: visible;
       filter: drop-shadow(0 0 3px rgba(255, 255, 255, .95)) drop-shadow(0 0 8px rgba(20, 184, 166, .85));
@@ -805,28 +805,28 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
       color: #f5f3ff;
       filter: drop-shadow(0 0 3px rgba(255, 255, 255, .95)) drop-shadow(0 0 8px rgba(139, 92, 246, .9));
     }
-    /* 회전(-24~-33deg)한 축의 -X 방향(화면상 왼쪽 아래)으로 175vmax 만큼 미끄러져 내린다.
-       낙하·표시 구간은 앞 0%~14%(16초 기준 약 2.2초)뿐, 15%~100%는 opacity 0으로 대기한다. */
+    /* 회전(-24~-33deg)한 축의 +X 방향(화면상 오른쪽 위 하늘)으로 175vmax 만큼 솟아오른다.
+       상승·표시 구간은 앞 0%~14%(16초 기준 약 2.2초)뿐, 15%~100%는 opacity 0으로 대기한다. */
     @keyframes sfMeteorFall {
       0%   { transform: rotate(var(--rot, -30deg)) translateX(0); opacity: 0; }
       2%   { opacity: var(--op, .75); }
       11%  { opacity: var(--op, .75); }
-      14%  { transform: rotate(var(--rot, -30deg)) translateX(calc(var(--dist, 175vmax) * -1)); opacity: 0; }
+      14%  { transform: rotate(var(--rot, -30deg)) translateX(var(--dist, 175vmax)); opacity: 0; }
       15%  { opacity: 0; }
-      100% { transform: rotate(var(--rot, -30deg)) translateX(calc(var(--dist, 175vmax) * -1)); opacity: 0; }
+      100% { transform: rotate(var(--rot, -30deg)) translateX(var(--dist, 175vmax)); opacity: 0; }
     }
     /* 96초 주기 안에서 자기 차례(0%~2.35%, 약 2.26초)일 때만 보이도록 visibility 게이트를 연다 */
     @keyframes sfMeteorGate {
       0% { visibility: visible; }
       2.35%, 100% { visibility: hidden; }
     }
-    /* 주기 16s · 96초 주기 안에서 16초 간격으로 한 줄씩 엇갈려 낙하 (--gate는 96s 게이트 위상) */
-    .sf-meteor--1 { --sx: 96vw;  --sy: -22vh; --rot: -27deg; --len: 240px; --thick: 3.5px; --core: 18px; --dur: 16s; --gate: 0s;    --op: .8; }
-    .sf-meteor--2 { --sx: 62vw;  --sy: -8vh;  --rot: -32deg; --len: 170px; --thick: 2.5px; --core: 14px; --dur: 16s; --gate: -80s;  --op: .65; }
-    .sf-meteor--3 { --sx: 112vw; --sy: 6vh;   --rot: -29deg; --len: 300px; --thick: 4px;   --core: 20px; --dur: 16s; --gate: -64s;  --op: .85; }
-    .sf-meteor--4 { --sx: 44vw;  --sy: 18vh;  --rot: -24deg; --len: 140px; --thick: 2px;   --core: 12px; --dur: 16s; --gate: -48s;  --op: .5; }
-    .sf-meteor--5 { --sx: 84vw;  --sy: 34vh;  --rot: -30deg; --len: 210px; --thick: 3px;   --core: 15px; --dur: 16s; --gate: -32s;  --op: .7; }
-    .sf-meteor--6 { --sx: 118vw; --sy: 52vh;  --rot: -33deg; --len: 260px; --thick: 3px;   --core: 16px; --dur: 16s; --gate: -16s;  --op: .6; }
+    /* 주기 16s · 96초 주기 안에서 16초 간격으로 한 줄씩 엇갈려 상승 (--gate는 96s 게이트 위상) */
+    .sf-meteor--1 { --sx: -12vw; --sy: 88vh;  --rot: -27deg; --len: 240px; --thick: 3.5px; --core: 18px; --dur: 16s; --gate: 0s;    --op: .8; }
+    .sf-meteor--2 { --sx: 8vw;   --sy: 108vh; --rot: -32deg; --len: 170px; --thick: 2.5px; --core: 14px; --dur: 16s; --gate: -80s;  --op: .65; }
+    .sf-meteor--3 { --sx: -18vw; --sy: 66vh;  --rot: -29deg; --len: 300px; --thick: 4px;   --core: 20px; --dur: 16s; --gate: -64s;  --op: .85; }
+    .sf-meteor--4 { --sx: 26vw;  --sy: 102vh; --rot: -24deg; --len: 140px; --thick: 2px;   --core: 12px; --dur: 16s; --gate: -48s;  --op: .5; }
+    .sf-meteor--5 { --sx: -8vw;  --sy: 112vh; --rot: -30deg; --len: 210px; --thick: 3px;   --core: 15px; --dur: 16s; --gate: -32s;  --op: .7; }
+    .sf-meteor--6 { --sx: 42vw;  --sy: 106vh; --rot: -33deg; --len: 260px; --thick: 3px;   --core: 16px; --dur: 16s; --gate: -16s;  --op: .6; }
 
     /* 2) 반짝이는 별빛 14개 — 10~24px 4각 별 SVG, 화이트/청록/연보라, 회전·명멸 주기를 달리 */
     .sf-star {
@@ -864,12 +864,12 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
 
     /* 좁은 화면에서는 유성을 더 짧게, 화면 세로 전체를 고르게 덮도록 시작점 조정 */
     @media (max-width: 600px) {
-      .sf-meteor--1 { --sx: 92vw;  --sy: -12vh; --len: 190px; }
-      .sf-meteor--2 { --sx: 70vw;  --sy: 8vh;   --len: 140px; }
-      .sf-meteor--3 { --sx: 108vw; --sy: 22vh;  --len: 230px; }
-      .sf-meteor--4 { --sx: 55vw;  --sy: 38vh;  --len: 120px; }
-      .sf-meteor--5 { --sx: 86vw;  --sy: 52vh;  --len: 170px; }
-      .sf-meteor--6 { --sx: 112vw; --sy: 68vh;  --len: 200px; }
+      .sf-meteor--1 { --sx: -15vw; --sy: 82vh;  --len: 190px; }
+      .sf-meteor--2 { --sx: 4vw;   --sy: 102vh; --len: 140px; }
+      .sf-meteor--3 { --sx: -18vw; --sy: 62vh;  --len: 230px; }
+      .sf-meteor--4 { --sx: 22vw;  --sy: 96vh;  --len: 120px; }
+      .sf-meteor--5 { --sx: -10vw; --sy: 108vh; --len: 170px; }
+      .sf-meteor--6 { --sx: 34vw;  --sy: 100vh; --len: 200px; }
     }
 
     .hero-art {
