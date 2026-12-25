@@ -1095,6 +1095,19 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
     .about-bullets a:hover { text-decoration-color: currentColor; }
     .ext-icon { display: inline-block; width: 11px; height: 11px; margin-left: .25rem; vertical-align: -.05em; }
 
+    .about-tags-wrap {
+      margin-top: 1.15rem;
+      padding-top: .95rem;
+      border-top: 1px solid rgba(15, 92, 102, .12);
+    }
+    .about-tags-label {
+      display: block;
+      margin-bottom: .45rem;
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--muted);
+    }
     .about-tags { display: flex; flex-wrap: wrap; gap: .32rem; }
     .about-tags span {
       padding: .38rem .75rem;
@@ -1487,6 +1500,37 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
       display: flex;
       justify-content: center;
       margin: 0 0 clamp(1rem, 1.8vw, 1.4rem);
+    }
+    .drawer-toggle-row.drawer-toggle-left {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: .35rem;
+      margin: 1.05rem 0 .6rem;
+      border-bottom: 1px solid rgba(15, 92, 102, .12);
+    }
+    .drawer-toggle-row.drawer-toggle-left .drawer-toggle {
+      width: auto;
+      padding: .5rem .85rem;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 6px 6px 0 0;
+      background: transparent;
+      box-shadow: none;
+      color: #466066;
+      font-size: .88rem;
+      white-space: nowrap;
+      margin-bottom: -1px;
+    }
+    .drawer-toggle-row.drawer-toggle-left .drawer-toggle:hover {
+      background: rgba(15, 92, 102, .05);
+      color: var(--teal-700);
+      transform: none;
+      box-shadow: none;
+    }
+    .drawer-toggle-row.drawer-toggle-left .drawer-toggle[aria-expanded="true"] {
+      color: var(--teal-700);
+      border-bottom-color: var(--teal-600);
+      background: rgba(15, 92, 102, .06);
     }
     .drawer-toggle {
       display: inline-flex;
@@ -2961,6 +3005,12 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
               <p>“정답을 전달하는 강의가 아니라,<br>참여자가 스스로 질문하고 말해 보는 시간.”</p>
             </div>
 
+            <div class="drawer-toggle-row drawer-toggle-left">
+              <button class="drawer-toggle" id="aboutRolesToggle" type="button" aria-expanded="false" aria-controls="aboutRolesDrawer">소속과 역할 ↓</button>
+              <button class="drawer-toggle" id="aboutFieldToggle" type="button" aria-expanded="false" aria-controls="aboutFieldDrawer">함께해 온 현장 ↓</button>
+            </div>
+
+            <div class="drawer-panel" id="aboutRolesDrawer" hidden>
             <div class="about-block">
               <h3>소속과 역할</h3>
               <ul class="about-bullets">
@@ -2972,7 +3022,9 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
                 <li><span>충남성평등교육전문강사단 단장</span></li>
               </ul>
             </div>
+            </div>
 
+            <div class="drawer-panel" id="aboutFieldDrawer" hidden>
             <div class="about-block">
               <h3>함께해 온 현장</h3>
               <ul class="about-bullets">
@@ -2983,16 +3035,20 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
                 <li>「저작권 교실」 - 생활 사례와 참여 활동으로 익히는 생활 밀착 저작권</li>
               </ul>
             </div>
+            </div>
 
 
-            <div class="about-tags" aria-label="활동 분야">
-              <span>인권·성평등 교육</span>
-              <span>성인지·젠더 감수성</span>
-              <span>인권감수성</span>
-              <span>자기방어훈련(self defence)</span>
-              <span>기후정의·인권</span>
-              <span>참여형 교수법</span>
-              <span>저작권 교육</span>
+            <div class="about-tags-wrap">
+              <span class="about-tags-label">주요 강의 분야</span>
+              <div class="about-tags" aria-label="활동 분야">
+                <span>인권·성평등 교육</span>
+                <span>성인지·젠더 감수성</span>
+                <span>인권감수성</span>
+                <span>자기방어훈련(self defence)</span>
+                <span>기후정의·인권</span>
+                <span>참여형 교수법</span>
+                <span>저작권 교육</span>
+              </div>
             </div>
           </div>
 
@@ -4110,6 +4166,7 @@ IiLSTVoCZMq4XutaJ+3KCfOa9TbrZspGqkxKvS9lyPtz4HGUO+ddfK5vAh83s0sKbWQ11knvpk1KWjJB
           var targetEl = document.getElementById(targetId);
           var isSection = targetId === cfg.sectionId;
           var isInside = !isSection && targetEl && drawer.contains(targetEl);
+          if (isSection && cfg.noAutoOpen) return false;
           if (!isSection && !isInside) return false;
 
           var alreadyOpen = expanded && !drawer.hidden;
@@ -4154,6 +4211,16 @@ IiLSTVoCZMq4XutaJ+3KCfOa9TbrZspGqkxKvS9lyPtz4HGUO+ddfK5vAh83s0sKbWQ11knvpk1KWjJB
         window.addEventListener('hashchange', function () { openFromHash(true, true); });
       }
 
+      setupDrawer({
+        sectionId: 'about', drawerId: 'aboutRolesDrawer', toggleId: 'aboutRolesToggle',
+        labelClosed: '소속과 역할 ↓', labelOpen: '소속과 역할 접기 ↑',
+        noAutoOpen: true
+      });
+      setupDrawer({
+        sectionId: 'about', drawerId: 'aboutFieldDrawer', toggleId: 'aboutFieldToggle',
+        labelClosed: '함께해 온 현장 ↓', labelOpen: '함께해 온 현장 접기 ↑',
+        noAutoOpen: true
+      });
       setupDrawer({
         sectionId: 'programs', drawerId: 'programsDrawer', toggleId: 'programsToggle',
         labelClosed: '강의 예시 10종 펼쳐보기 ↓', labelOpen: '강의 예시 접기 ↑'
