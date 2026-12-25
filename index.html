@@ -20,13 +20,14 @@
          젠더교육연구소 젠더너머 운영위원, 한국양성평등교육진흥원 위촉강사,
          국가인권위원회 위촉강사, 충남성평등교육전문강사단 단장,
          충남성인지예산/성별영향평가 컨설턴트, 한국저작권위원회 강사
-       - 주요 출강 사례는 #about 의 '강의 현장 기록' 블록에 있습니다. [EDIT-03]
+       - 주요 출강 사례는 #about 의 '함께해 온 현장' 아코디언 탭에 있습니다. [EDIT-03]
 
   ③ [EDIT-03 소개·철학]   #about 섹션의 소개 문단, 인용문, 철학 카드 3개
 
-  ④ [EDIT-04 강의 예시]   #programs 섹션의 강의 예시 카드 10개 (+ 강의 현장 기록 4칸은 #about)
+  ④ [EDIT-04 강의 예시]   #programs 섹션의 강의 예시 카드 10개
        - 카드의  data-category="youth | copyright | rights | staff"  는 카드 아이콘·배지 색상 구분에 쓰입니다.
        - 모든 강의는 대상·성별 구성·연령·도시·지역·학교에 따라 매번 달라지는 맞춤 강의입니다.
+       - 카드 제목 아래 .program-meta 한 줄은 시간·방식·법정의무교육 연계 여부를 안내합니다.
        - 카드를 추가할 때는 <article class="program-card" ...> 블록을 통째로 복사하세요.
 
   ⑤ [EDIT-05 진행 과정]   #process 섹션의 4단계 문구와 준비물 안내
@@ -138,10 +139,10 @@
         ],
         "sameAs": [
           "https://blog.naver.com/equal_lab",
-          "https://khri.co.kr/people-2026"
+          "https://khri.co.kr/"
         ],
         "worksFor": [
-          { "@type": "Organization", "name": "한국인권연구소", "description": "인권교육연구센터장", "url": "https://khri.co.kr/people-2026" },
+          { "@type": "Organization", "name": "한국인권연구소", "description": "인권교육연구센터장", "url": "https://khri.co.kr/" },
           { "@type": "Organization", "name": "한국양성평등교육진흥원", "description": "위촉강사" },
           { "@type": "Organization", "name": "국가인권위원회", "description": "위촉강사" },
           { "@type": "Organization", "name": "한국저작권위원회", "description": "강사" }
@@ -393,6 +394,23 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
       font-size: clamp(1rem, 1.2vw, 1.08rem);
       line-height: 1.8;
     }
+    .contact-profile-note {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: .5rem;
+      margin-top: .85rem;
+      padding: .5rem .85rem;
+      border: 1px solid rgba(15, 92, 102, .16);
+      border-left: 3px solid var(--teal-700);
+      border-radius: 4px 14px 14px 4px;
+      background: var(--paper);
+      color: var(--navy-800);
+      font-size: .86rem;
+      font-weight: 700;
+      line-height: 1.55;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-profile-note svg { width: 16px; height: 16px; flex: none; margin-top: .16rem; color: var(--plum-600); }
 
     /* 스크롤 등장 (JS가 html.js 를 붙인 경우에만) — translate 속성을 써서 카드 hover transform과 충돌하지 않게 */
     .js .reveal {
@@ -1276,78 +1294,6 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
     }
     .philosophy p { color: var(--muted); font-size: .93rem; line-height: 1.78; }
 
-    /* 강의 현장 기록 (실제 출강 사례) */
-    .record-block {
-      position: relative;
-      margin-top: clamp(1.2rem, 2vw, 1.65rem);
-      padding-top: clamp(.95rem, 1.7vw, 1.35rem);
-    }
-    .record-block::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 48px;
-      height: 3px;
-      border-radius: 999px;
-      background: var(--teal-700);
-    }
-    .record-head { margin-bottom: .9rem; }
-    .record-head h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
-      font-weight: 700;
-      letter-spacing: -.022em;
-      line-height: 1.35;
-      color: var(--navy-900);
-      margin-bottom: .4rem;
-    }
-    .record-head p { color: var(--muted); font-size: .96rem; line-height: 1.75; }
-    .record-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: .6rem;
-    }
-    .record-card {
-      min-width: 0;
-      padding: .85rem .9rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fff;
-      box-shadow: var(--shadow-sm);
-    }
-    .record-tag {
-      display: inline-block;
-      margin-bottom: .5rem;
-      padding: .28rem .6rem;
-      border-radius: 999px;
-      background: var(--teal-100);
-      color: var(--teal-700);
-      font-size: .72rem;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-    .record-card:nth-child(2) .record-tag { background: var(--plum-100); color: var(--plum-600); }
-    .record-card:nth-child(3) .record-tag { background: var(--teal-100); color: var(--teal-700); }
-    .record-card:nth-child(4) .record-tag { background: var(--plum-100); color: var(--plum-600); }
-    .record-card ul { display: grid; gap: .32rem; }
-    .record-card li {
-      display: flex;
-      align-items: flex-start;
-      gap: .5rem;
-      font-size: .86rem;
-      line-height: 1.65;
-      color: #34494d;
-    }
-    .record-card li::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      flex: none;
-      margin-top: .55rem;
-      border-radius: 50%;
-      background: var(--teal-600);
-    }
     /* 블로그 링크 배지 (ssun's edu) */
     .blog-badge {
       display: inline-flex;
@@ -1461,6 +1407,14 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
       line-height: 1.35;
       letter-spacing: -.02em;
       color: var(--navy-900);
+    }
+    .program-meta {
+      margin-top: -.1rem;
+      color: var(--teal-700);
+      font-size: .78rem;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -.005em;
     }
     .program-desc {
       margin-top: 0;
@@ -2546,29 +2500,6 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
     .footer-col a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
     .footer-col li { color: #b9d0cf; }
 
-    .footer-keywords {
-      margin-top: clamp(.95rem, 1.7vw, 1.35rem);
-      padding-top: .8rem;
-      border-top: 1px solid rgba(199, 220, 219, .14);
-    }
-    .footer-keywords h4 {
-      margin-bottom: .6rem;
-      font-size: .74rem;
-      font-weight: 700;
-      letter-spacing: .14em;
-      color: #8fb3b1;
-    }
-    .footer-keyword-list { display: flex; flex-wrap: wrap; gap: .4rem .45rem; }
-    .footer-keyword-list li {
-      padding: .22rem .62rem;
-      border: 1px solid rgba(199, 220, 219, .18);
-      border-radius: 999px;
-      font-size: .78rem;
-      font-weight: 600;
-      line-height: 1.5;
-      color: #b9d0cf;
-    }
-
     .footer-bottom {
       position: relative;
       display: flex;
@@ -2732,7 +2663,6 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
       .nav-links a { padding: .42rem .78rem; font-size: .88rem; }
       .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
       .footer-brand { grid-column: 1 / -1; }
-      .record-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 960px) {
@@ -2805,7 +2735,6 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
       .faq-btn { padding: .82rem .92rem; font-size: .94rem; gap: .6rem; }
       .result-summary { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
       .result-summary dd { margin-bottom: .55rem; }
-      .record-grid { grid-template-columns: minmax(0, 1fr); }
       .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
       .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
@@ -2999,7 +2928,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
 
         <div class="about-grid">
           <div class="about-copy reveal">
-            <p class="about-sub">인권교육·성평등교육·성인지 감수성·젠더·자기방어훈련(self defence)·저작권 교육 등 현장에 맞는 주제로 찾아갑니다.</p>
+            <p class="about-sub">현장에서 마주친 질문을 바탕으로, 기관과 참여자에게 필요한 주제를 고릅니다.</p>
 
             <div class="about-pull">
               <p>“정답을 전달하는 강의가 아니라,<br>참여자가 스스로 질문하고 말해 보는 시간.”</p>
@@ -3014,12 +2943,13 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
             <div class="about-block">
               <h3>소속과 역할</h3>
               <ul class="about-bullets">
-                <li><span><a href="https://khri.co.kr/people-2026" target="_blank" rel="noopener noreferrer">한국인권연구소 인권교육연구센터장<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span></li>
+                <li><span><a href="https://khri.co.kr/" target="_blank" rel="noopener noreferrer">한국인권연구소 인권교육연구센터장<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span></li>
                 <li><span>충남성인지예산/성별영향평가 컨설턴트</span></li>
                 <li><span>국가인권위원회 위촉강사</span></li>
                 <li><span>한국양성평등교육진흥원 위촉강사</span></li>
                 <li><span>젠더교육연구소 젠더너머 운영위원</span></li>
                 <li><span>충남성평등교육전문강사단 단장</span></li>
+                <li><span>(기관 요청 시) 한국저작권위원회 강사</span></li>
               </ul>
             </div>
             </div>
@@ -3028,11 +2958,11 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
             <div class="about-block">
               <h3>함께해 온 현장</h3>
               <ul class="about-bullets">
-                <li>「옵션이 아니야! 내 권리」 · 「기후위기, 인권을 말하다」 · 인권활동가 양성과정(여성인권·혐오표현 예방)</li>
-                <li>학교·기관 「그게 당연해?」 성평등교육 · 「설렘 뒤 숨은 이야기」(교제폭력) · 「사이(연애)」</li>
-                <li>공공기관·직장 성평등 특강, 지역 찾아가는 양성평등 교육, 농촌형 성평등 강사단 양성과정</li>
-                <li>여성단체협의회 리더십·조직 운영·공감 소통 아카데미 및 교구·대화 중심 참여형 수업</li>
-                <li>「저작권 교실」 - 생활 사례와 참여 활동으로 익히는 생활 밀착 저작권</li>
+                <li>공공기관·기업·학교·복지시설·지역사회에서 인권·성평등 교육 진행</li>
+                <li>시니어 인권활동가 양성과정, 농촌형 성평등 강사단 양성과정 등 강사 양성 경험</li>
+                <li>교제폭력·디지털 성폭력 예방 교육, 지역 찾아가는 양성평등 교육</li>
+                <li>여성단체 리더십·조직 운영·공감 소통 아카데미 운영</li>
+                <li>기관 요청 시 생활 밀착형 저작권 교육</li>
               </ul>
             </div>
             </div>
@@ -3082,50 +3012,6 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
           </article>
         </div>
 
-        <!-- [EDIT-03 강의 현장 기록] 네이버 블로그 equal_lab·공개 보도·기관 자료로 확인된 출강 사례 -->
-        <div class="record-block reveal" id="record">
-          <div class="record-head">
-            <p class="eyebrow">강의 현장 기록</p>
-            <h3>이런 현장에서 함께해 왔습니다</h3>
-            <p>학교·공공기관·복지시설·지역사회를 오가며 진행해 온 강의 분야입니다.</p>
-          </div>
-          <div class="record-grid">
-            <article class="record-card">
-              <span class="record-tag">인권교육</span>
-              <ul>
-                <li>공공기관·공무원·회사 인권 감수성 및 차별·혐오표현 예방</li>
-                <li>「옵션이 아니야! 내 권리」 청소년 인권교육</li>
-                <li>시니어 인권활동가 양성과정 - 여성인권 · 혐오표현 예방</li>
-                <li>「기후위기, 인권을 말하다」 - 기후정의와 인권</li>
-              </ul>
-            </article>
-            <article class="record-card">
-              <span class="record-tag">성평등 · 성인지 · 폭력예방</span>
-              <ul>
-                <li>학교·기관 「그게 당연해?」 성평등·성인지 교육</li>
-                <li>「설렘 뒤 숨은 이야기」 교제폭력 예방 · 「사이(연애)」</li>
-                <li>교직원·공공기관·직장 내 성인지 감수성 연수</li>
-                <li>지역 찾아가는 양성평등 교육 · 농촌형 성평등 강사단 양성과정</li>
-              </ul>
-            </article>
-            <article class="record-card">
-              <span class="record-tag">여성 리더십 · 조직 소통</span>
-              <ul>
-                <li>여성단체협의회 리더십·조직 운영·공감 소통 아카데미</li>
-                <li>조직 내 소통과 갈등관리 워크숍</li>
-                <li>일방적 강의가 아닌 참여·질문 중심 진행</li>
-              </ul>
-            </article>
-            <article class="record-card">
-              <span class="record-tag">자기방어훈련 · 맞춤 특강</span>
-              <ul>
-                <li>자기방어훈련(self defence) - 경계 인식과 일상 안전 실습</li>
-                <li>활동 교구와 대화로 함께하는 참여형 맞춤 특강</li>
-                <li>기관 요청 시 생활 밀착형 저작권 교실 병행 운영</li>
-              </ul>
-            </article>
-          </div>
-        </div>
         <nav class="section-jump" aria-label="다음 섹션으로 바로 가기">
           <span class="section-jump-label">다음으로</span>
           <a href="#programs">강의 예시 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -3165,6 +3051,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
               </div>
             </div>
             <h3>공공기관·공무원·회사 인권교육<br>시민·시니어·기후정의 맞춤 교육</h3>
+            <p class="program-meta">1-2시간(조율 가능) · 강의·참여형 · 기관·직장·시민 대상</p>
             <p class="program-desc">공공기관·공무원·회사(직장) 인권 감수성 교육부터 시니어 인권활동가 양성, 기후정의까지 아우릅니다.</p>
             <ul class="program-points">
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>공공기관·공무원·회사 인권교육 - 차별·혐오표현 예방과 인권 감수성</li>
@@ -3184,6 +3071,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
               </div>
             </div>
             <h3>「옵션이 아니야! 내 권리」<br>청소년 인권교육</h3>
+            <p class="program-meta">1-2시간 · 참여형 워크숍 · 청소년 대상</p>
             <p class="program-desc">인권은 ‘옵션’이 아니라 당연한 권리임을 일상의 사례로 살펴봅니다.</p>
             <ul class="program-points">
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>인권은 ‘옵션’이 아니라 내 권리라는 감각 기르기</li>
@@ -3204,6 +3092,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
               </div>
             </div>
             <h3>「그게 당연해?」<br>고등학교 성평등 교육</h3>
+            <p class="program-meta">1-2시간 · 참여형 수업 · 법정의무교육 연계</p>
             <p class="program-desc">일상의 ‘당연함’을 질문하며, 성평등 감수성과 디지털 성범죄 예방을 함께 살펴봅니다.</p>
             <ul class="program-points">
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>일상과 미디어 속 성별 고정관념 다시 보기</li>
@@ -3224,6 +3113,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
               </div>
             </div>
             <h3>「설렘 뒤 숨은 이야기」·「사이(연애)」<br>중학교 성평등 교육</h3>
+            <p class="program-meta">1-2시간 · 활동형 수업 · 법정의무교육 연계</p>
             <p class="program-desc">‘연애’를 진지하고 즐겁게 들여다보는 활동형 성평등 수업입니다.</p>
             <ul class="program-points">
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>「설렘 뒤 숨은 이야기」 - 설렘 뒤에 숨은 교제폭력의 신호 알아보기</li>
@@ -3244,6 +3134,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
               </div>
             </div>
             <h3>「AI 디버깅」<br>알고리즘 속 고정관념과 성인지 교육</h3>
+            <p class="program-meta">1-2시간 · 참여형 수업 · 법정의무교육 연계</p>
             <p class="program-desc">수능 만점 AI에도 남아 있는 ‘사람에 관한 버그’를 찾아 고치는 참여형 성인지 수업입니다.</p>
             <ul class="program-points">
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>생성형 AI·챗봇·이미지 속 성별 편향과 고정관념 사례 찾아보기</li>
@@ -3264,6 +3155,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
               </div>
             </div>
             <h3>교직원·공공기관·직장<br>성인지 감수성 연수</h3>
+            <p class="program-meta">1-2시간(조율 가능) · 강의·참여형 · 법정의무교육 연계</p>
             <p class="program-desc">일상 속 성차별적 언어와 관행을 짚고, 존중하는 조직 문화를 함께 만듭니다.</p>
             <ul class="program-points">
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>일상 속 성차별적 언어와 관행 점검</li>
@@ -3284,6 +3176,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
               </div>
             </div>
             <h3>양육자 인권·성인지 감수성 특강</h3>
+            <p class="program-meta">1-2시간 · 특강·대화형 · 양육자 대상</p>
             <p class="program-desc">일상 속 양육자의 언어·태도·행동으로 전해지는 성평등, 디지털 시대의 경계와 존중을 함께 돌아봅니다.</p>
             <ul class="program-points">
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>일상 속 양육자의 태도·언어·행동으로 배우는 성평등</li>
@@ -3303,6 +3196,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
               </div>
             </div>
             <h3>「함께 이끄는 조직」<br>여성 리더십·조직 소통 아카데미</h3>
+            <p class="program-meta">1-2시간(회차 조율) · 참여형 워크숍 · 리더십·소통</p>
             <p class="program-desc">여성단체·기관 리더를 위한 리더십·조직 운영·공감 소통·갈등관리 아카데미입니다.</p>
             <ul class="program-points">
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>리더십·조직 운영의 실제 고민 나누기</li>
@@ -3322,6 +3216,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
               </div>
             </div>
             <h3>양육자·자녀 성교육<br>함께 여는 건강한 성 대화</h3>
+            <p class="program-meta">1-2시간 · 대화·참여형 · 양육자·자녀 대상</p>
             <p class="program-desc">초등·청소년부터 양육자까지, 성장 단계에 맞춰 몸·관계·경계에 대해 함께 대화하는 성교육입니다.</p>
             <ul class="program-points">
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>연령·발달 단계에 따른 몸의 변화와 자기 결정권 이해하기</li>
@@ -3341,6 +3236,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
               </div>
             </div>
             <h3>자기방어훈련(self defence)</h3>
+            <p class="program-meta">1-2시간 · 실습형 워크숍 · 경계·대응 훈련</p>
             <p class="program-desc">일상 속 경계 침범과 위협 상황에서 내 몸과 목소리를 지키는 힘을 기르는 참여형 훈련 프로그램</p>
             <ul class="program-points">
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>경계 인식과 ‘안 돼요’ 말하기 연습</li>
@@ -3351,7 +3247,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
 
         </div>
 
-        <p class="program-note reveal">※ 위 강의는 주제별 강의 예시입니다. 참여자의 연령·성별 구성, 도시·지역, 학교·기관의 상황에 맞춰 매번 새롭게 설계하며, 강사단 양성과정 등 기관의 목적과 일정에 맞춘 맞춤형 교육도 함께합니다. 편하게 문의해 주세요.</p>
+        <p class="program-note reveal">※ 강사단 양성과정 등 기관의 목적과 일정에 맞춘 교육도 함께합니다. 편하게 문의해 주세요.</p>
         </div>
         <nav class="section-jump" aria-label="다음 섹션으로 바로 가기">
           <span class="section-jump-label">다음으로</span>
@@ -3376,7 +3272,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
             <span class="mid-cta-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-2 2v-4.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.3h7M8.5 13.8h4.5"/></svg>
             </span>
-            <p class="mid-cta-text">대상에 맞는 맞춤 강의를 찾고 계신가요?</p>
+            <p class="mid-cta-text">기관에 맞는 강의를 찾고 계신가요?</p>
           </div>
           <a class="btn btn-primary mid-cta-btn" id="midCtaBtn" href="#contact">
             강의 문의하기
@@ -3465,7 +3361,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
         <div class="section-head reveal">
           <p class="eyebrow">강의 진행 흐름 &amp; 의뢰 안내</p>
           <h2 id="processTitle">문의부터 피드백까지,<br>함께 만들어 가는 네 단계</h2>
-          <p class="section-lead">기관의 상황을 먼저 듣고, 참여자에게 꼭 필요한 내용과 활동을 함께 설계합니다.</p>
+          <p class="section-lead">문의 접수부터 강의안 확정, 현장 진행, 사후 피드백까지의 순서입니다.</p>
         </div>
 
         <ol class="process-grid">
@@ -3477,20 +3373,20 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
           </li>
           <li class="step reveal" data-step="02" style="--d:.06s">
             <span class="step-label">STEP 02</span>
-            <h3>대상 맞춤 설계</h3>
-            <p class="step-summary">참여자와 현장에 맞춰 강의를 설계합니다.</p>
-            <p>연령·현장 상황·기관 목적에 맞춰 내용·활동·시간 배분을 조정합니다.</p>
+            <h3>강의안 협의</h3>
+            <p class="step-summary">일정을 확인한 뒤 강의안을 보내 드립니다.</p>
+            <p>희망 주제와 시간, 활동 구성을 협의해 강의안을 확정합니다.</p>
           </li>
           <li class="step reveal" data-step="03" style="--d:.1s">
             <span class="step-label">STEP 03</span>
             <h3>현장 진행</h3>
-            <p class="step-summary">직접 말하고 움직이며 체감합니다.</p>
-            <p>질문과 사례, 다양한 활동 교구와 대화로 참여형 시간을 만듭니다.</p>
+            <p class="step-summary">약속한 일시·장소에서 강의를 진행합니다.</p>
+            <p>확정된 강의안대로 진행하며, 현장 상황에 따라 순서는 담당자와 조율합니다.</p>
           </li>
           <li class="step reveal" data-step="04" style="--d:.14s">
             <span class="step-label">STEP 04</span>
             <h3>사후 피드백</h3>
-            <p class="step-summary">반응을 나누고 다음을 준비합니다.</p>
+            <p class="step-summary">강의 후 반응을 나누고 다음을 준비합니다.</p>
             <p>기관의 피드백을 나누고, 필요할 때 후속 교육과 참고 자료를 안내합니다.</p>
           </li>
         </ol>
@@ -3501,7 +3397,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
           </span>
           <div>
             <h3>문의 전에 알려 주시면 좋은 것</h3>
-            <p><strong style="color:#fff;">아래 다섯 가지를 함께 적어 주시면</strong> 맞춤 강의안을 더 빠르게 제안해 드립니다.</p>
+            <p><strong style="color:#fff;">아래 다섯 가지를 함께 적어 주시면</strong> 강의안을 더 빠르게 제안해 드립니다.</p>
             <ul class="prep-list">
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>희망 주제·강의 유형 (인권 / 성인지 / 성평등 / 폭력예방)과 대상 및 예상 인원 (예: 사회복지시설 종사자 30명, 청소년 2개 학급)</li>
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>희망 일시</li>
@@ -3548,7 +3444,11 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
         <div class="section-head reveal">
           <p class="eyebrow">강의 문의</p>
           <h2 id="contactTitle">우리 기관에 맞는 강의를<br>함께 설계해 드립니다</h2>
-          <p class="section-lead">복잡하게 쓰지 않으셔도 됩니다. 아래 몇 가지만 간단히 알려 주시면 확인 후 일정과 조건, 꼭 맞는 강의안을 안내드립니다.</p>
+          <p class="section-lead">복잡하게 쓰지 않으셔도 됩니다. 아래 몇 가지만 간단히 알려 주시면 확인 후 안내드립니다.</p>
+          <p class="contact-profile-note">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+            <span>기관 품의·제출용 강사 프로필 PDF는 강의 문의 시 이메일로 전달해 드립니다.</span>
+          </p>
         </div>
 
         <div class="drawer-toggle-row">
@@ -3679,7 +3579,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
                   <button class="mini-copy" type="button" data-copy="010-9558-3777" data-copy-label="번호 복사" aria-label="휴대폰 번호 010-9558-3777 복사">번호 복사</button>
                 </div>
               </div>
-              <p class="contact-note">문의 내용을 확인한 뒤 대상과 일정에 맞는 강의안을 함께 설계해 드립니다.</p>
+              <p class="contact-note">문의 내용을 확인한 뒤, 강의안과 일정을 안내드립니다.</p>
             </div>
 
             <div class="kakao-card reveal">
@@ -3711,7 +3611,7 @@ cpV4FSIVcetWl9Ic7+W9PK/dco6eNK2K1wjTXkS/z7g/b2W91XoPlf//EAC0RAAEDAwMDBAEFAAMAAAA
                 <span class="ci-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.7 12 20 12 20Z"/></svg>
                 </span>
-                <div><strong>맞춤 설계</strong><p>대상·시간·기관 목적에 맞춰 내용과 활동을 조정합니다.</p></div>
+                <div><strong>강의안 조율</strong><p>희망 주제·시간·인원에 따라 내용과 활동을 조정합니다.</p></div>
               </li>
             </ul>
           </aside>
@@ -3776,7 +3676,7 @@ cPkg7CLQnFGq8FIlvHH42vsxCrt/RBKcs8v0+qn5hQAVju8ALfgQlooNIvmvxE1KNeXpkhhd3rqCaFLi
             </h3>
             <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1" aria-hidden="true">
               <div class="faq-panel-inner">
-                <p>초등학생(저작권 교실), 중·고등학생, 사회복지·돌봄 시설 종사자, 교직원과 공공기관·직장 임직원, 양육자, 시니어 인권활동가와 지역 리더, 여성단체 리더까지 폭넓게 진행합니다. 참여자의 연령과 성별 구성, 지역과 현장 상황에 맞춰 내용과 활동을 조정합니다.</p>
+                <p>초등학생(저작권 교실), 중·고등학생, 사회복지·돌봄 시설 종사자, 교직원과 공공기관·직장 임직원, 양육자, 시니어 인권활동가와 지역 리더, 여성단체 리더까지 폭넓게 진행합니다. 강의 예시 10개 주제 외의 대상과 주제도 문의 시 협의할 수 있습니다.</p>
               </div>
             </div>
           </div>
@@ -3791,7 +3691,7 @@ cPkg7CLQnFGq8FIlvHH42vsxCrt/RBKcs8v0+qn5hQAVju8ALfgQlooNIvmvxE1KNeXpkhhd3rqCaFLi
             </h3>
             <div class="faq-panel" id="faq-a2" role="region" aria-labelledby="faq-q2" aria-hidden="true">
               <div class="faq-panel-inner">
-                <p>모든 강의는 기관의 일정과 수업 시수, 참여자 상황에 맞춰 조정합니다. 희망하시는 수업 시간을 알려 주시면 그에 맞춰 강의안을 구성해 드립니다.</p>
+                <p>강의 예시 카드에 적은 1-2시간은 기본 기준입니다. 기관의 일정과 수업 시수에 맞춰 조정하니, 희망하시는 수업 시간을 알려 주세요.</p>
               </div>
             </div>
           </div>
@@ -3836,7 +3736,7 @@ cPkg7CLQnFGq8FIlvHH42vsxCrt/RBKcs8v0+qn5hQAVju8ALfgQlooNIvmvxE1KNeXpkhhd3rqCaFLi
             </h3>
             <div class="faq-panel" id="faq-a5" role="region" aria-labelledby="faq-q5" aria-hidden="true">
               <div class="faq-panel-inner">
-                <p>강의 일정 중에는 실시간 전화 응대가 어려워 이메일·문자·카카오톡 오픈채팅으로 남겨 주신 문의를 확인하는 대로 순차적으로 답변드립니다. 일정이 급하신 경우 희망 날짜를 함께 적어 주세요.</p>
+                <p>남겨 주신 문의는 확인하는 대로 순차적으로 답변드립니다. 일정이 급하신 경우 희망 날짜를 함께 적어 주세요.</p>
               </div>
             </div>
           </div>
@@ -3851,7 +3751,7 @@ cPkg7CLQnFGq8FIlvHH42vsxCrt/RBKcs8v0+qn5hQAVju8ALfgQlooNIvmvxE1KNeXpkhhd3rqCaFLi
             </h3>
             <div class="faq-panel" id="faq-a6" role="region" aria-labelledby="faq-q6" aria-hidden="true">
               <div class="faq-panel-inner">
-                <p>초등학교에서는 SNS·연예계·뉴스 속에서 만나는 사례로 저작권을 내 일상의 문제로 끌어오고, 참여 활동으로 즐겁게 익힙니다. 중학교에서는 직접 해 보는 참여 활동으로 저작권 개념을 쉽고 재미있게 풀어내고, 대상과 일정에 맞춰 내용을 조정합니다.</p>
+                <p>초등학교에서는 SNS·연예계·뉴스 속에서 만나는 사례로 저작권을 내 일상의 문제로 끌어오고, 참여 활동으로 즐겁게 익힙니다. 중학교에서는 직접 해 보는 참여 활동으로 저작권 개념을 쉽고 재미있게 풀어냅니다.</p>
               </div>
             </div>
           </div>
@@ -3883,7 +3783,7 @@ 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7u6GZRMT41txX3vYi++37ZxzqGg3OhERERERERERERERERERERERERERERERERkECm4Uke53BPmqVZ41ssZJjUbj/OGhpWbW87u4+dDQEnPLz61V9/qBu9sR52hnOhERERERERERERERERERERERERERERERERkMCm4Uka5nZvkRR5A9+bl7X41xSr1RnwTr2eyN7u5mZpO1ic0VshMPf67dBWQ2agpuFBERERERERERERERERERERERERERERERkYGg4EYR6QlHnEPu7raEoTWeN86pVoYywHv07fhQddjcOddzTnR36+H3IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIjJnCm4UkZ5go5afcALZY1fsfkPd+XatXtuYZZmB91S2Q3f3LMuyWm1yk1U46YkvGLkDMDNlbRQREREREREREREREREREREREREREREREZHBoeBGEekZl16Kr1q1KmOIUzH/UZZVrNfSHZrhWVbBzc+ZcDtZWRtFRERERERERERERERERERERERERERERERkEJmKQER6ibtnZpavX7vpNQ6fybJsmXvuYFkPvHYHJzOr5/D+w1Ys+zd3zwA3MwU4ioiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyMBQ5kYR6TXu7jbU8FPJ7IxKpWruPRMX6JXKkOXOeWCngdvq1aDARhERERERERERERERERERERERERERERERERk0Cm4UkZ5iZr56Nfa4F+59N56fXKvXNppl5l0f4RiyNnqe1zFOOWzFyGW+ChsdRYGNIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiMnAU3CgiPWg14LYU1gHrhqrDZkbeza/YIa9WhzP3/CdZxsnNnyhro4iIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiAweUxGISC9y98zM8l+dufm4vOFftoy98tzNzLq1XWtkWdZoNBrvOez5yz7jqzyzUcv1SYqIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiMggUuZGEelZ7m7bN959qsP3hoaWZOBdGSzoeKNaqVbyRuNnDPtp+uRERERERERERERERERERERERERERERERERk0Cm4UUR6kpnlJ5xA9rSVD9yO2TcnJiZuyKzSlQGOKZVkZvbjw56z91Xuntkork9RREREREREREREREREREREREREREREREREBpWCG0WkZ116Ke6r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" alt="인권교육연구소 틈 - 질문으로 여는 인권·성평등 교육" width="249" height="46">
           </a>
           <p>현장에서 시작된 질문,<br>삶으로 이어지는 대화</p>
-          <p class="footer-org">한국인권연구소 인권교육연구센터장 · 젠더교육연구소 젠더너머 운영위원<br>한국양성평등교육진흥원 위촉강사 · 국가인권위원회 위촉강사 · 충남성평등교육전문강사단 단장<br>충남성인지예산/성별영향평가 컨설턴트 · 한국저작권위원회 강사</p>
+          <p class="footer-org">인권교육연구소 틈 · 강사 박선의</p>
           <!-- [EDIT-10 블로그] 네이버 블로그로 바로 연결됩니다. -->
           <a class="blog-badge" href="https://blog.naver.com/equal_lab" target="_blank" rel="noopener noreferrer" data-blog-link aria-label="네이버 블로그 ssun's edu 새 창에서 열기">
             <span class="blog-badge-mark" aria-hidden="true">N</span>
@@ -3914,23 +3814,6 @@ IiLSTVoCZMq4XutaJ+3KCfOa9TbrZspGqkxKvS9lyPtz4HGUO+ddfK5vAh83s0sKbWQ11knvpk1KWjJB
             <li><a href="https://blog.naver.com/equal_lab" target="_blank" rel="noopener noreferrer">네이버 블로그 ssun's edu</a></li>
           </ul>
         </div>
-      </div>
-
-      <!-- 주요 교육 키워드 -->
-      <div class="footer-keywords" aria-label="주요 교육 키워드">
-        <h4>주요 교육 키워드</h4>
-        <ul class="footer-keyword-list">
-          <li>인권교육</li>
-          <li>성평등교육</li>
-          <li>인권감수성</li>
-          <li>성인지 감수성</li>
-          <li>성교육</li>
-          <li>젠더</li>
-          <li>자기방어훈련(self defence)</li>
-          <li>참여형 교육</li>
-          <li>AI 디버깅</li>
-          <li>서산인권교육</li>
-        </ul>
       </div>
 
       <div class="footer-bottom">
@@ -4040,7 +3923,7 @@ IiLSTVoCZMq4XutaJ+3KCfOa9TbrZspGqkxKvS9lyPtz4HGUO+ddfK5vAh83s0sKbWQ11knvpk1KWjJB
       var navLinks = $$('.nav-links a[data-nav]');
       /* 스크롤 활성 섹션 목록 (문서 순서) — NAV_SECTIONS
          상단 .nav-links 5개(강사 소개·강의 예시·공지·소식·진행 과정·FAQ) 기준.
-         현장 기록(#record)은 #about, 사후 피드백(#feedback)은 #process 안의 블록이라
+         사후 피드백(#feedback)은 #process 안의 블록이라
          해당 상위 섹션으로 묶고, 메뉴에 없는 #contact 구간에서는 하이라이트를 해제한다. */
       var NAV_SECTIONS = ['about', 'programs', 'board', 'process', 'contact', 'faq'];
       var spyTargets = NAV_SECTIONS
