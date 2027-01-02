@@ -49,6 +49,12 @@
         - 상세 섹션 5개(#programs·#board·#process·#contact·#faq)는 .is-hub-hidden 으로 접혀 있고,
           메뉴 카드를 누르면 그 섹션만 메뉴판 아래에 열립니다. 내용은 DOM에 그대로 남아 있습니다.
 
+   ⑫ [시즌 한정 · 2027 새해 인사]  #newyear-2027  (히어로 바로 아래 카드)
+        - 검색: SEASONAL-NEWYEAR-2027
+        - 새해 시즌이 끝나면 본문에 있는 SEASONAL-NEWYEAR-2027 START ~ END 표시 사이를 통째로 지우면
+          원래 화면으로 돌아갑니다. (스타일·스크립트도 그 안에만 있습니다)
+        - 영상: assets/newyear_2027_cloudslit.mp4 · 포스터: assets/newyear_2027_poster.jpg
+
   ※ 문의 폼 접수 방식
      ‘문의 보내기’를 누르면 입력 내용을 정리해 보여 주고,
      ‘메일 앱으로 보내기(mailto)’ 또는 ‘문의 내용 복사’로 이어집니다.
@@ -2928,6 +2934,414 @@ pkYAFAAAMD0Oyi9c7zhxZ5JcmzdFo+IAgAFAABMubotzk5yniRYgX2TXCMGABQAADA7Tkhygxh4kUPqt
         </div>
       </div>
     </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         1-B. [시즌 한정] 2027 정미년 새해 인사 영상  (SEASONAL-NEWYEAR-2027)
+         · 새해 시즌이 끝나면 아래 'SEASONAL-NEWYEAR-2027 START' 줄부터
+           'SEASONAL-NEWYEAR-2027 END' 줄까지 통째로 지우면 원래 화면으로 돌아갑니다.
+         · 쓰는 파일: assets/newyear_2027_cloudslit.mp4 · assets/newyear_2027_poster.jpg
+         · 스타일·동작 스크립트도 이 블록 안에만 있어 다른 부분과 섞이지 않습니다.
+         ═══════════════════════════════════════════════════════════ -->
+    <!-- SEASONAL-NEWYEAR-2027 START -->
+    <style>
+      /* ── 시즌 카드: 2027 정미년 새해 인사 ─────────────────────── */
+      .ny {
+        position: relative;
+        padding: clamp(.35rem, .9vw, .7rem) 0 clamp(1.5rem, 2.6vw, 2.1rem);
+        background: var(--ivory-50);
+      }
+      .ny-card {
+        display: grid;
+        grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(1.15rem, 2.8vw, 2.6rem);
+        padding: clamp(1.05rem, 1.8vw, 1.55rem) clamp(1.05rem, 2vw, 1.8rem);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(240, 186, 128, .22);
+        color: #F5EEE4;
+        background:
+          radial-gradient(58% 86% at 86% 6%, rgba(244, 174, 104, .26), transparent 62%),
+          radial-gradient(50% 70% at 4% 100%, rgba(43, 129, 139, .22), transparent 64%),
+          linear-gradient(148deg, #0E2330 0%, #123340 50%, #1B2438 100%);
+        box-shadow: 0 34px 64px -38px rgba(6, 22, 28, .72);
+      }
+      .ny-card[hidden], .ny-bar[hidden] { display: none !important; }
+      .ny-media {
+        position: relative;
+        margin: 0;
+        width: 100%;
+        max-width: 220px;
+        aspect-ratio: 9 / 16;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #0A161E;
+        box-shadow: 0 0 0 1px rgba(244, 190, 132, .30), 0 26px 48px -26px rgba(0, 0, 0, .85), 0 0 44px -12px rgba(244, 170, 96, .30);
+      }
+      .ny-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .ny-play {
+        position: absolute; inset: 0; z-index: 2;
+        display: flex; align-items: flex-end; justify-content: center;
+        width: 100%; padding: 0 0 15%; border: 0; cursor: pointer;
+        background: linear-gradient(180deg, rgba(8, 20, 28, 0) 30%, rgba(8, 20, 28, .42) 100%);
+        font-family: inherit;
+      }
+      .ny-play[hidden] { display: none !important; }
+      .ny-play span {
+        display: inline-flex; align-items: center; gap: .42rem;
+        padding: .56rem 1.05rem .56rem .9rem;
+        border-radius: 999px;
+        background: rgba(244, 176, 104, .95);
+        color: #17232B; font-weight: 700; font-size: .9rem;
+        box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .6);
+      }
+      .ny-play svg { width: 16px; height: 16px; }
+      .ny-fail {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+        margin: 0; padding: .6rem .7rem;
+        background: rgba(8, 20, 28, .82);
+        color: #EADFCF; font-size: .76rem; line-height: 1.45; text-align: center;
+      }
+      .ny-fail[hidden] { display: none !important; }
+      .ny-copy { min-width: 0; max-width: 35rem; }
+      .ny-eyebrow {
+        display: inline-flex; align-items: center; gap: .6rem;
+        margin: 0 0 .5rem;
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em;
+        color: #F4B77C;
+      }
+      .ny-eyebrow::before { content: ""; width: 24px; height: 1.5px; border-radius: 2px; background: rgba(244, 183, 124, .75); }
+      .ny-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.42rem, 2.5vw, 2rem);
+        font-weight: 700;
+        line-height: 1.44;
+        letter-spacing: -.022em;
+        color: #FBF4E9;
+      }
+      .ny-em { color: #F5B46E; }
+      .ny-text {
+        margin: .75rem 0 0;
+        color: #BCCACA;
+        font-size: .96rem;
+        line-height: 1.8;
+        letter-spacing: -.01em;
+      }
+      .ny-sign {
+        display: flex; align-items: center; gap: .55rem;
+        margin: .62rem 0 0;
+        font-size: .9rem; font-weight: 600; letter-spacing: .02em;
+        color: #EADFCF;
+      }
+      .ny-sign::before { content: ""; width: 16px; height: 1px; background: rgba(244, 183, 124, .65); }
+      .ny-actions {
+        display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .55rem;
+        margin-top: 1.05rem;
+      }
+      .ny-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+        padding: .62rem 1.05rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-family: inherit; font-size: .89rem; font-weight: 700; letter-spacing: -.005em;
+        line-height: 1.25;
+        cursor: pointer;
+        transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+      }
+      .ny-btn svg { width: 16px; height: 16px; flex: none; }
+      .ny-btn:active { transform: translateY(1px); }
+      .ny-btn:focus-visible, .ny-play:focus-visible, .ny-x:focus-visible { outline: 2px solid #FFD39A; outline-offset: 3px; }
+      .ny-btn--amber { background: #F4B77C; color: #16242C; }
+      .ny-btn--amber:hover { background: #FFC891; }
+      .ny-btn--amber .ny-i-on { display: none; }
+      .ny-btn--amber[aria-pressed="true"] { background: rgba(244, 183, 124, .14); color: #F8C995; border-color: rgba(244, 183, 124, .55); }
+      .ny-btn--amber[aria-pressed="true"] .ny-i-on { display: block; }
+      .ny-btn--amber[aria-pressed="true"] .ny-i-off { display: none; }
+      .ny-btn--line { background: transparent; color: #EADFCF; border-color: rgba(234, 223, 207, .34); }
+      .ny-btn--line:hover { border-color: #F4B77C; color: #FFD5A6; }
+      .ny-btn--ghost { background: transparent; color: #9FB2B4; padding-inline: .7rem; }
+      .ny-btn--ghost:hover { color: #EADFCF; background: rgba(255, 255, 255, .06); }
+      .ny-btn--sm { padding: .48rem .9rem; font-size: .83rem; }
+      /* 접었을 때: 한 줄 안내 막대 */
+      .ny-bar {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .9rem;
+        padding: .6rem .7rem .6rem 1.15rem;
+        border-radius: 999px;
+        border: 1px solid rgba(240, 186, 128, .20);
+        background: linear-gradient(148deg, #0E2330 0%, #123340 52%, #1B2438 100%);
+        color: #E9DFD2;
+        box-shadow: 0 22px 44px -30px rgba(6, 22, 28, .7);
+      }
+      .ny-bar-text { margin: 0; font-size: .9rem; font-weight: 600; letter-spacing: -.005em; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .48rem; }
+      .ny-bar-year { color: #F4B77C; font-weight: 800; letter-spacing: .04em; }
+      .ny-bar-dot { color: rgba(244, 183, 124, .6); }
+      /* 크게 보기 (대화상자) */
+      html.ny-modal-open { overflow: hidden; }
+      .ny-modal {
+        border: 0; padding: 0; margin: auto;
+        width: fit-content; max-width: 92vw; max-height: none;
+        background: transparent; color: #F5EEE4;
+        overflow: visible;
+      }
+      .ny-modal::backdrop { background: rgba(5, 14, 20, .84); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+      .ny-modal-inner {
+        display: flex; flex-direction: column; align-items: center; gap: .7rem;
+        width: min(92vw, 380px);
+        margin-inline: auto;
+        padding: 1rem 1rem 1.05rem;
+        border-radius: 26px;
+        border: 1px solid rgba(240, 186, 128, .24);
+        background:
+          radial-gradient(70% 60% at 80% 0%, rgba(244, 174, 104, .18), transparent 62%),
+          linear-gradient(150deg, #0E2330 0%, #123340 52%, #1B2438 100%);
+        box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8);
+      }
+      .ny-modal-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; width: 100%; }
+      .ny-modal-title { margin: 0; font-size: .92rem; font-weight: 700; letter-spacing: .06em; color: #F4B77C; }
+      .ny-x {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 34px; height: 34px; padding: 0;
+        border-radius: 999px; border: 1px solid rgba(234, 223, 207, .28);
+        background: transparent; color: #EADFCF; cursor: pointer;
+      }
+      .ny-x:hover { border-color: #F4B77C; color: #FFD5A6; }
+      .ny-x svg { width: 16px; height: 16px; }
+      .ny-modal-stage {
+        width: min(100%, calc(68vh * 9 / 16));
+        aspect-ratio: 9 / 16;
+        border-radius: 16px; overflow: hidden;
+        background: #08141B;
+        box-shadow: 0 0 0 1px rgba(244, 190, 132, .26);
+      }
+      .ny-modal-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #08141B; }
+      .ny-modal-foot { margin: 0; font-size: .78rem; color: #9FB2B4; letter-spacing: .01em; }
+      /* 모바일: 세로로 쌓되 영상 가로폭은 작게 */
+      @media (max-width: 760px) {
+        .ny-card {
+          grid-template-columns: minmax(0, 1fr);
+          justify-items: center;
+          gap: 1.05rem;
+          padding: 1.05rem 1.05rem 1.15rem;
+        }
+        .ny-media { max-width: 176px; }
+        .ny-copy { width: 100%; max-width: none; }
+        .ny-title { font-size: clamp(1.28rem, 5.4vw, 1.52rem); }
+        .ny-text { font-size: .93rem; }
+        .ny-br { display: none; }
+        .ny-actions { gap: .45rem; }
+        .ny-btn { padding: .6rem .92rem; font-size: .86rem; }
+        .ny-bar { border-radius: 22px; padding: .72rem .72rem .72rem 1rem; }
+        .ny-bar-text { font-size: .85rem; }
+      }
+      @media (max-width: 400px) {
+        .ny-media { max-width: 162px; }
+      }
+      @media print { .ny, .ny-modal { display: none !important; } }
+    </style>
+    <section class="ny" id="newyear-2027" aria-labelledby="nyTitle">
+      <div class="container">
+        <div class="ny-card" id="nyCard">
+          <figure class="ny-media">
+            <video id="nyVideo" class="ny-video" width="540" height="960"
+                   poster="assets/newyear_2027_poster.jpg"
+                   autoplay muted loop playsinline preload="metadata"
+                   aria-label="2027년 정미년 새해 인사 영상 — 구름 사이로 빛이 열리는 6초 영상">
+              <source id="nySource" src="assets/newyear_2027_cloudslit.mp4" type="video/mp4">
+            </video>
+            <button class="ny-play" id="nyPlay" type="button" aria-label="새해 인사 영상 재생" hidden>
+              <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.52.85l12.1-7.4a1 1 0 0 0 0-1.7L8.52 3.75A1 1 0 0 0 7 4.6z"/></svg>재생</span>
+            </button>
+            <p class="ny-fail" id="nyFail" hidden>영상을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>
+          </figure>
+          <div class="ny-copy">
+            <p class="ny-eyebrow">2027 정미년 · 새해 인사</p>
+            <p class="ny-title" id="nyTitle">열린 <span class="ny-em">틈</span> 사이로,<br>더 밝은 한 해가 열리기를 바랍니다</p>
+            <p class="ny-text">구름 사이로 빛이 스며드는 순간을 담았습니다. <br class="ny-br">2027년에도 열린 질문과 대화가 더 많은 곳에서 시작되기를 바랍니다.</p>
+            <p class="ny-sign">박선의 드림</p>
+            <div class="ny-actions">
+              <button class="ny-btn ny-btn--amber" id="nySound" type="button" aria-pressed="false" aria-label="소리 켜기">
+                <svg class="ny-i ny-i-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+                <svg class="ny-i ny-i-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span id="nySoundLabel">소리 켜기</span>
+              </button>
+              <button class="ny-btn ny-btn--line" id="nyExpand" type="button">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                <span>크게 보기</span>
+              </button>
+              <button class="ny-btn ny-btn--ghost" id="nyFold" type="button" aria-controls="nyCard" aria-expanded="true">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+                <span>접기</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="ny-bar" id="nyBar" hidden>
+          <p class="ny-bar-text"><span class="ny-bar-year">2027</span> 정미년 새해 인사 <span class="ny-bar-dot" aria-hidden="true">·</span> 열린 틈 사이로, 더 밝은 한 해가 열리기를</p>
+          <button class="ny-btn ny-btn--line ny-btn--sm" id="nyUnfold" type="button">영상 다시 보기</button>
+        </div>
+      </div>
+    </section>
+    <dialog class="ny-modal" id="nyModal" aria-labelledby="nyModalTitle">
+      <div class="ny-modal-inner">
+        <div class="ny-modal-head">
+          <p class="ny-modal-title" id="nyModalTitle">2027 정미년 새해 인사</p>
+          <button class="ny-x" id="nyModalClose" type="button" aria-label="크게 보기 닫기">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="ny-modal-stage">
+          <video id="nyModalVideo" class="ny-modal-video" width="1080" height="1920" controls muted loop playsinline preload="none"
+                 poster="assets/newyear_2027_poster.jpg"
+                 aria-label="2027년 정미년 새해 인사 영상 (크게 보기)">
+            <source src="assets/newyear_2027_cloudslit.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="ny-modal-foot">총 6초 · 반복 재생 · 소리는 영상의 음소거 버튼으로 켤 수 있습니다</p>
+      </div>
+    </dialog>
+    <script>
+      /* 2027 정미년 새해 인사 영상 — 이 블록 안에서만 동작합니다. */
+      (function () {
+        'use strict';
+        var video = document.getElementById('nyVideo');
+        var card = document.getElementById('nyCard');
+        var playBtn = document.getElementById('nyPlay');
+        var failNote = document.getElementById('nyFail');
+        var source = document.getElementById('nySource');
+        var soundBtn = document.getElementById('nySound');
+        var soundLabel = document.getElementById('nySoundLabel');
+        var expandBtn = document.getElementById('nyExpand');
+        var foldBtn = document.getElementById('nyFold');
+        var bar = document.getElementById('nyBar');
+        var unfoldBtn = document.getElementById('nyUnfold');
+        var modal = document.getElementById('nyModal');
+        var modalVideo = document.getElementById('nyModalVideo');
+        var modalClose = document.getElementById('nyModalClose');
+        if (!video || !card || !soundBtn) return;
+
+        var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var saveData = !!(navigator.connection && navigator.connection.saveData);
+        var folded = false;
+        var cardWasPlaying = false;
+
+        function showPlay() { if (playBtn) playBtn.hidden = false; }
+        function hidePlay() { if (playBtn) playBtn.hidden = true; }
+        function playCard() {
+          var p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(function () { showPlay(); });
+        }
+        function setSoundUI(unmuted) {
+          soundBtn.setAttribute('aria-pressed', unmuted ? 'true' : 'false');
+          soundBtn.setAttribute('aria-label', unmuted ? '소리 끄기' : '소리 켜기');
+          if (soundLabel) soundLabel.textContent = unmuted ? '소리 끄기' : '소리 켜기';
+        }
+        function setMuted(muted) {
+          if (muted) {
+            video.muted = true;
+            video.setAttribute('muted', '');
+          } else {
+            video.muted = false;
+            video.removeAttribute('muted');
+          }
+          setSoundUI(!muted);
+        }
+
+        /* 1) 처음 재생: 소리 없이 자동 재생. 모션 최소화·데이터 절약 설정이면 포스터+재생 버튼만 */
+        if (reduce || saveData) {
+          video.autoplay = false;
+          video.removeAttribute('autoplay');
+          try { video.pause(); } catch (e) {}
+          showPlay();
+        } else {
+          playCard();
+        }
+        video.addEventListener('play', function () {
+          hidePlay();
+          if (failNote) failNote.hidden = true;
+        });
+        video.addEventListener('pause', function () {
+          if (!folded) showPlay();
+        });
+        if (source) source.addEventListener('error', function () {
+          showPlay();
+          if (failNote) failNote.hidden = false;
+        });
+
+        /* 2) 재생 버튼 (모션 최소화 상태에서 누르면 그때 소리와 함께 재생) */
+        if (playBtn) playBtn.addEventListener('click', function () {
+          hidePlay();
+          if (video.muted) setMuted(false);
+          playCard();
+        });
+
+        /* 3) 소리 켜기 / 끄기 */
+        soundBtn.addEventListener('click', function () {
+          var willUnmute = video.muted;
+          setMuted(!willUnmute);
+          if (willUnmute && !video.paused) playCard();
+        });
+
+        /* 4) 접기 / 다시 보기 */
+        function setFolded(next) {
+          folded = next;
+          card.hidden = next;
+          if (bar) bar.hidden = !next;
+          foldBtn.setAttribute('aria-expanded', next ? 'false' : 'true');
+          if (next) {
+            if (!video.paused) video.pause();
+          } else if (!reduce && !saveData) {
+            playCard();
+          } else {
+            showPlay();
+          }
+        }
+        foldBtn.addEventListener('click', function () {
+          setFolded(true);
+          if (unfoldBtn) unfoldBtn.focus();
+        });
+        if (unfoldBtn) unfoldBtn.addEventListener('click', function () {
+          setFolded(false);
+          foldBtn.focus();
+        });
+
+        /* 5) 크게 보기 (대화상자) */
+        function openModal() {
+          if (!modal || !modalVideo) return;
+          cardWasPlaying = !video.paused;
+          if (cardWasPlaying) video.pause();
+          modalVideo.muted = video.muted;
+          if (typeof modal.showModal === 'function') {
+            if (!modal.open) modal.showModal();
+          } else {
+            modal.setAttribute('open', '');
+          }
+          document.documentElement.classList.add('ny-modal-open');
+          try { modalVideo.currentTime = 0; } catch (e) {}
+          var p = modalVideo.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        }
+        function closeModal() {
+          if (!modal || !modal.open) return;
+          try { modalVideo.pause(); } catch (e) {}
+          if (typeof modal.close === 'function') modal.close(); else modal.removeAttribute('open');
+          document.documentElement.classList.remove('ny-modal-open');
+          if (cardWasPlaying && !folded) playCard();
+        }
+        if (expandBtn) expandBtn.addEventListener('click', openModal);
+        if (modalClose) modalClose.addEventListener('click', closeModal);
+        if (modal) {
+          modal.addEventListener('cancel', function (e) { e.preventDefault(); closeModal(); });
+          modal.addEventListener('close', function () {
+            document.documentElement.classList.remove('ny-modal-open');
+            try { modalVideo.pause(); } catch (e) {}
+          });
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+          });
+        }
+      })();
+    </script>
+    <!-- SEASONAL-NEWYEAR-2027 END -->
 
     <!-- ═══════════════════════════════════════════════════════════
          2. 강사 소개 & 교육 철학  [EDIT-03]
